@@ -327,15 +327,45 @@ tr:last-child td{border-bottom:0}
 <section id="line"><div class="wrap">
 <div class="k" data-i="gK">Inside our bonding line</div>
 <h2 data-i="gT">Curved modules, bonded and ready to ship</h2>
-<div class="gal">
-<img class="a" src="curve.jpg" alt="Curved panels on the bonding line">
-<img class="b" src="mod1.jpg" alt="Bonded curved module edge">
-<img class="c" src="line3.jpg" alt="Bonded panel corner">
-<img class="d" src="line1.jpg" alt="Bonding line workstations">
-<img class="e" src="line2.jpg" alt="Curved panels in process">
-<img class="f" src="gg.jpg" alt="Curved glass sensor sample">
+<p class="lead gl" data-i="gL">Photos and videos from our curved bonding line, sorted by product and process.</p>
+<div class="gtabs" role="tablist">
+<button data-s="all" aria-pressed="true" data-i="s0">All</button>
+<button data-s="1-bonding" data-i="s1">Curved OCA bonding</button>
+<button data-s="2-modules" data-i="s2">Finished modules</button>
+<button data-s="3-gg-sensor" data-i="s3">G+G sensor</button>
+<button data-s="4-gg-touch" data-i="s4">G+G touch panel</button>
+<button data-s="5-reliability" data-i="s5">Reliability test</button>
+<button data-s="6-line" data-i="s6">Production line</button>
 </div>
+<div class="ggrid" id="ggrid"></div>
+<div class="gmore"><button id="gmore" data-i="gMore">Show more</button></div>
 </div></section>
+<div class="lb" id="lb" hidden><button class="lbx" aria-label="Close">×</button><button class="lbp" aria-label="Previous">‹</button><div class="lbm" id="lbm"></div><button class="lbn" aria-label="Next">›</button><div class="lbc" id="lbc"></div></div>
+<style>
+.gl{margin-top:14px;max-width:720px}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.gtabs button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:600 14px inherit;cursor:pointer}
+.gtabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.gi{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#e9edf2;cursor:pointer;border:0;padding:0}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gi:hover img{transform:scale(1.04)}
+.gi .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.gi .pl span{width:54px;height:54px;border-radius:50%;background:rgba(10,20,40,.62);display:flex;align-items:center;justify-content:center}
+.gi .pl span::after{content:"";border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.gi .tg{position:absolute;left:8px;bottom:8px;background:rgba(10,20,40,.66);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
+.gmore{text-align:center;margin-top:24px}
+.gmore button{border:1px solid var(--navy);background:none;color:var(--navy);border-radius:999px;padding:11px 26px;font:600 15px inherit;cursor:pointer}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,12,24,.94);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lbm{max-width:92vw;max-height:84vh;display:flex}
+.lbm img,.lbm video{max-width:92vw;max-height:84vh;border-radius:8px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:44px;cursor:pointer;padding:10px 18px;line-height:1}
+.lbx{top:8px;right:8px}.lbp{left:4px}.lbn{right:4px}
+.lbc{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#c9d3e0;font-size:14px}
+@media(max-width:900px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lb button{font-size:34px}}
+</style>
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px;counter-reset:s}
@@ -467,9 +497,53 @@ const set=l=>{
  try{localStorage.setItem("m2l-lang",l)}catch(e){}
 };
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>set(b.dataset.l)));
+Object.assign(T.ko,{gL:"본딩 라인에서 찍은 사진과 영상을 제품·공정별로 모았습니다.",s0:"전체",s1:"커브드 OCA 본딩",s2:"완성 모듈·출하 대기",s3:"G+G 센서",s4:"G+G 터치패널",s5:"신뢰성 시험",s6:"생산 라인",gMore:"더 보기"});
+Object.assign(T.zh,{gL:"来自曲面贴合产线的照片与视频，按产品与工序分类。",s0:"全部",s1:"曲面 OCA 贴合",s2:"成品模组·待出货",s3:"G+G 传感器",s4:"G+G 触摸屏",s5:"可靠性测试",s6:"生产线",gMore:"查看更多"});
 let start="en";
 try{start=localStorage.getItem("m2l-lang")||(/^ko/.test(navigator.language)?"ko":/^zh/.test(navigator.language)?"zh":"en")}catch(e){}
 set(start);
+/* ===== Gallery: files in gallery/<sector>/ are listed automatically ===== */
+(function(){
+const REPO="M2L03474/m2l-website",BR="main",PAGE=12;
+const BUILTIN=["gallery/1-bonding/curved-bonding-video-01.mp4", "gallery/1-bonding/curved-bonding-video-02.mp4", "gallery/3-gg-sensor/gg-sensor-flex-01.mp4", "gallery/3-gg-sensor/gg-sensor-flex-02.mp4", "gallery/4-gg-touch/gg-touch-panel-01.mp4", "gallery/5-reliability/ball-drop-test-500g.mp4", "gallery/1-bonding/bonded-corner-01.jpg", "gallery/1-bonding/bonded-corner-02.jpg", "gallery/1-bonding/bonded-edge-02.jpg", "gallery/1-bonding/bonded-edge-cof-01.jpg", "gallery/1-bonding/bonded-module-edge.jpg", "gallery/1-bonding/bonded-panel-corner.jpg", "gallery/1-bonding/cover-glass-pcb.jpg", "gallery/1-bonding/curved-bonding-pcb-01.jpg", "gallery/1-bonding/curved-bonding-station.jpg", "gallery/1-bonding/curved-panel-on-jig.jpg", "gallery/2-modules/curved-modules-01.jpg", "gallery/2-modules/curved-modules-03.jpg", "gallery/2-modules/modules-ready-01.jpg", "gallery/2-modules/modules-ready-02.jpg", "gallery/2-modules/modules-stacked-01.jpg", "gallery/2-modules/modules-stacked-02.jpg", "gallery/3-gg-sensor/curved-gg-sensor.jpg", "gallery/6-line/bonding-workstations.jpg", "gallery/6-line/curved-panels-line.jpg", "gallery/6-line/curved-panels-process.jpg", "gallery/6-line/line-workstations.jpg"];
+const IMG=/\.(jpe?g|png|webp|gif)$/i, VID=/\.(mp4|webm|mov)$/i;
+let items=BUILTIN.slice(), cur="all", shown=PAGE, list=[], idx=0;
+const grid=document.getElementById("ggrid"), more=document.getElementById("gmore");
+const lang=()=>document.documentElement.lang.slice(0,2);
+const secName=s=>{const d=T[lang()]||T.en;const k="s"+parseInt(s);return (d[k]??T.en[k])||s.replace(/^\d+-/,"").replace(/-/g," ")};
+const poster=p=>p.replace(VID,".poster.jpg");
+function render(){
+ if(cur==="all"){const ord=["2-modules","1-bonding","3-gg-sensor","4-gg-touch","5-reliability","6-line"],g={};
+  items.forEach(p=>{const k=p.split("/")[1];(g[k]=g[k]||[]).push(p)});
+  const keys=Object.keys(g).sort((a,b)=>((ord.indexOf(a)+1)||99)-((ord.indexOf(b)+1)||99));list=[];
+  for(let r=0;keys.some(k=>g[k][r]);r++)keys.forEach(k=>{if(g[k][r])list.push(g[k][r])});}
+ else list=items.filter(p=>p.startsWith("gallery/"+cur+"/"));
+ grid.innerHTML=list.slice(0,shown).map((p,i)=>{const sec=p.split("/")[1],v=VID.test(p);
+  return `<button class="gi" data-n="${i}"><img loading="lazy" src="${encodeURI(v?poster(p):p)}" alt="${esc(secName(sec))}" ${v?`onerror="this.outerHTML='<video muted playsinline preload=metadata src=&quot;${encodeURI(p)}#t=1&quot; style=&quot;width:100%;height:100%;object-fit:cover&quot;></video>'"`:'onerror="this.style.opacity=.15"'}>${v?'<span class="pl"><span></span></span>':""}${cur==="all"?`<span class="tg">${esc(secName(sec))}</span>`:""}</button>`}).join("");
+ more.parentElement.style.display=list.length>shown?"":"none";
+}
+function open(i){idx=(i+list.length)%list.length;const p=list[idx],m=document.getElementById("lbm");
+ m.innerHTML=VID.test(p)?`<video src="${encodeURI(p)}" poster="${encodeURI(poster(p))}" controls autoplay muted playsinline></video>`:`<img src="${encodeURI(p)}" alt="">`;
+ document.getElementById("lbc").textContent=secName(p.split("/")[1])+"  ·  "+(idx+1)+" / "+list.length;
+ document.getElementById("lb").hidden=false;}
+function close(){document.getElementById("lb").hidden=true;document.getElementById("lbm").innerHTML="";}
+grid.addEventListener("click",e=>{const b=e.target.closest(".gi");if(b)open(+b.dataset.n)});
+more.addEventListener("click",()=>{shown+=PAGE;render()});
+document.querySelectorAll(".gtabs button").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.s;shown=PAGE;
+ document.querySelectorAll(".gtabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+const lb=document.getElementById("lb");
+lb.querySelector(".lbx").onclick=close;lb.querySelector(".lbp").onclick=()=>open(idx-1);lb.querySelector(".lbn").onclick=()=>open(idx+1);
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(idx-1);if(e.key==="ArrowRight")open(idx+1)});
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(render)));
+render();
+fetch(`https://api.github.com/repos/${REPO}/git/trees/${BR}?recursive=1`).then(r=>r.ok?r.json():null).then(j=>{
+ if(!j||!j.tree)return;
+ const f=j.tree.map(t=>t.path).filter(p=>/^gallery\/[^/]+\/[^/]+$/.test(p)&&!/\.poster\.jpg$/i.test(p)&&(IMG.test(p)||VID.test(p))).sort();
+ if(f.length){items=f.sort((a,b)=>(VID.test(b)-VID.test(a))||a.localeCompare(b));render();}
+}).catch(()=>{});
+})();
+
 }
 </script>
 </body>
